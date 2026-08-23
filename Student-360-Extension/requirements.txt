@@ -1,0 +1,97 @@
+# ==========================
+# Deep Learning
+# ==========================
+torch
+torchvision
+torchaudio
+
+# ==========================
+# Hugging Face
+# ==========================
+transformers
+datasets
+accelerate
+huggingface_hub
+tokenizers
+safetensors
+
+# ==========================
+# OCR
+# ==========================
+paddlepaddle
+paddleocr
+
+# ==========================
+# Computer Vision
+# ==========================
+opencv-python
+Pillow
+numpy
+
+# ==========================
+# Data Processing
+# ==========================
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+
+# ==========================
+# API
+# ==========================
+fastapi
+uvicorn
+python-multipart
+pydantic
+
+# ==========================
+# Environment
+# ==========================
+python-dotenv
+PyYAML
+
+# ==========================
+# Logging & Utilities
+# ==========================
+loguru
+requests
+
+# ==========================
+# PDF Processing
+# ==========================
+pdf2image
+PyMuPDF
+
+# ==========================
+# ATS Utilities
+# ==========================
+rapidfuzz
+
+# ==========================
+# Optional LLM Feedback
+# ==========================
+openai
+
+# ==========================
+# Testing
+# ==========================
+pytest
+
+
+
+
+langchain>=0.3.27
+langchain-core>=0.3.70
+langchain-community>=0.3.27
+langchain-mistralai>=0.2.0
+
+
+tavily-python
+beautifulsoup4
+lxml
+
+# ==========================
+# Agent Tools
+# ==========================
+langsmith
