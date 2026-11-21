@@ -125,6 +125,7 @@ function App() {
             <a href="#pdf-guide">PDF Guide</a>
             <a href="#comparison">Comparison</a>
             <a href="#faqs">FAQs</a>
+            <a href="#contact">Contact</a>
           </div>
 
           <div className="nav-actions">
@@ -282,6 +283,38 @@ function App() {
         </div>
       </section>
 
+      {/* Contact Section */}
+      <section id="contact" className="contact-section">
+        <div className="section-container">
+          <div className="contact-card glass-effect fade-in-up" ref={addToRefs}>
+            <div className="contact-copy">
+              <span className="contact-eyebrow">Connect with the developer</span>
+              <h2>Feel Free to Reach Out</h2>
+              <p>Have feedback, a feature idea, or found a problem? We'd love to hear from you.</p>
+            </div>
+
+            <div className="contact-actions">
+              <a
+                href="mailto:mps.dbrg@gmail.com"
+                className="btn btn-primary contact-btn"
+              >
+                <i className="bx bx-envelope"></i>
+                Send an Email
+              </a>
+              <a
+                href="https://www.linkedin.com/in/manavendrapratapsingh2006"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn contact-btn contact-btn-secondary"
+              >
+                <i className="bx bxl-linkedin-square"></i>
+                Connect on LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="footer">
         <div className="footer-container">
@@ -302,7 +335,15 @@ function App() {
                 <h4>Quick Links</h4>
                 <a href="#hero">Home</a>
                 <a href="/student-360-extension.zip" download>Download</a>
-                <a href="#faq">FAQ</a>
+                <a href="#faqs">FAQ</a>
+                <a
+                  href="https://www.linkedin.com/in/manavendrapratapsingh2006"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+                <a href="mailto:mps.dbrg@gmail.com">Email</a>
               </div>
               <div>
                 <h4>Why it helps</h4>
@@ -315,7 +356,7 @@ function App() {
 
           <div className="footer-bottom">
             <p>&copy; 2026 Student 360. Built for students who want to study with intention.</p>
-            <p>Need help? Reach out through the project support channels for installation guidance and updates.</p>
+            <p>Need help or have feedback? <a className="footer-contact-link" href="mailto:mps.dbrg@gmail.com">Email the developer</a>.</p>
           </div>
         </div>
       </footer>
