@@ -342,6 +342,25 @@ function App() {
         </div>
       </section>
 
+      {/* Coming Soon Section */}
+      <section id="coming-soon" className="coming-soon-section">
+        <div className="section-container">
+          <div className="coming-soon-card glass-effect fade-in-up" ref={addToRefs}>
+            <span className="coming-soon-label">Coming Soon</span>
+            <h2>A Student 360 App Is on the Way</h2>
+            <p>
+              We’re working on an app with even more ways to support your studies.
+              Look forward to a career roadmap, free learning resources, and more.
+            </p>
+            <ul className="coming-soon-features" aria-label="Planned app features">
+              <li><i className="bx bx-map"></i> Career roadmap</li>
+              <li><i className="bx bx-book-open"></i> Free learning resources</li>
+              <li><i className="bx bx-plus-circle"></i> More helpful features</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="footer">
         <div className="footer-container">
@@ -364,6 +383,7 @@ function App() {
                 <a href="/student-360-extension.zip" download>Download</a>
                 <a href="#faqs">FAQ</a>
                 <a href="#contributors">Contributors</a>
+                <a href="#coming-soon">Coming Soon</a>
                 <a href="mailto:mps.dbrg@gmail.com">Email</a>
               </div>
               <div>
