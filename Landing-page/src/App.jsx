@@ -43,9 +43,12 @@ const contributors = [
 function App() {
   const [theme, setTheme] = useState('dark');
   const [showFloatingBtn, setShowFloatingBtn] = useState(false);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const mainDownloadBtnRef = useRef(null);
+  const footerRef = useRef(null);
   const faderRefs = useRef([]);
 
   useEffect(() => {
@@ -64,6 +67,19 @@ function App() {
     document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
   };
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     // Floating download button observer
@@ -88,6 +104,18 @@ function App() {
         btnObserver.unobserve(mainDownloadBtnRef.current);
       }
     };
+  }, []);
+
+  useEffect(() => {
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      setIsFooterVisible(entry.isIntersecting);
+    }, { threshold: 0 });
+
+    if (footerRef.current) {
+      footerObserver.observe(footerRef.current);
+    }
+
+    return () => footerObserver.disconnect();
   }, []);
 
   useEffect(() => {
@@ -134,7 +162,7 @@ function App() {
   return (
     <>
       {/* Floating Download Button */}
-      <div className={`floating-download-btn glass-effect ${showFloatingBtn ? 'visible' : ''}`} id="floatingDownload">
+      <div className={`floating-download-btn glass-effect ${showFloatingBtn && !isFooterVisible ? 'visible' : ''}`} id="floatingDownload">
         <a href="/student-360-extension.zip" download className="btn btn-glass">
           <i className='bx bx-download'></i> Download Now
         </a>
@@ -144,7 +172,7 @@ function App() {
       <nav className="navbar">
         <div className="nav-container">
           <div className="logo">
-            <a href="#hero">
+            <a href="#hero" onClick={() => setIsMobileMenuOpen(false)}>
               <img 
                 src={theme === 'dark' ? logoLightNav : logoDarkNav} 
                 alt="Student 360 Logo" 
@@ -153,19 +181,29 @@ function App() {
             </a>
           </div>
 
-          <div className="nav-links">
-            <a href="#hero">Home</a>
-            <a href="#features">Features</a>
-            <a href="#pdf-guide">PDF Guide</a>
-            <a href="#comparison">Comparison</a>
-            <a href="#faqs">FAQs</a>
-            <a href="#contributors">Contributors</a>
-            <a href="#contact">Contact</a>
+          <div className={`nav-links ${isMobileMenuOpen ? 'is-open' : ''}`} id="primary-navigation">
+            <a href="#hero" onClick={() => setIsMobileMenuOpen(false)}>Home</a>
+            <a href="#features" onClick={() => setIsMobileMenuOpen(false)}>Features</a>
+            <a href="#pdf-guide" onClick={() => setIsMobileMenuOpen(false)}>PDF Guide</a>
+            <a href="#comparison" onClick={() => setIsMobileMenuOpen(false)}>Comparison</a>
+            <a href="#faqs" onClick={() => setIsMobileMenuOpen(false)}>FAQs</a>
+            <a href="#contributors" onClick={() => setIsMobileMenuOpen(false)}>Contributors</a>
+            <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</a>
           </div>
 
           <div className="nav-actions">
-            <button onClick={toggleTheme} className="theme-btn" aria-label="Toggle Dark Mode">
+            <button onClick={toggleTheme} className="theme-btn" aria-label="Toggle color theme">
               <i className={theme === 'dark' ? 'bx bx-sun' : 'bx bx-moon'}></i>
+            </button>
+            <button
+              type="button"
+              className="mobile-menu-toggle"
+              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="primary-navigation"
+              onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+            >
+              <i className={`bx ${isMobileMenuOpen ? 'bx-x' : 'bx-menu'}`} aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -405,7 +443,7 @@ function App() {
       </section>
 
       {/* Footer */}
-      <footer className="footer">
+      <footer className="footer" ref={footerRef}>
         <div className="footer-container">
           <div className="footer-top">
             <div className="footer-brand">

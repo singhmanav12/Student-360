@@ -54,7 +54,6 @@ body {
     color: var(--text-main);
     line-height: 1.6;
     transition: background-color var(--transition-speed), color var(--transition-speed);
-    overflow-x: hidden;
 }
 
 /* Utility Classes */
@@ -171,6 +170,12 @@ body {
     flex-wrap: wrap;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .nav-links {
     display: flex;
     align-items: center;
@@ -230,6 +235,10 @@ body {
 .theme-btn:hover {
     transform: scale(1.1);
     color: var(--accent-yellow);
+}
+
+.mobile-menu-toggle {
+    display: none;
 }
 
 /* Floating Download Button */
@@ -602,6 +611,39 @@ body {
     font-size: 1.1rem;
 }
 
+@media (max-width: 767px), (hover: none) {
+    .feature-box {
+        aspect-ratio: auto;
+        min-height: 0;
+        flex-direction: column;
+        gap: 12px;
+        cursor: default;
+        padding: 24px;
+    }
+
+    .feature-box .box-front,
+    .feature-box .box-back {
+        position: static;
+        inset: auto;
+        opacity: 1;
+        transform: none;
+        padding: 0;
+    }
+
+    .feature-box .box-front h3 {
+        font-size: 1.4rem;
+    }
+
+    .feature-box .box-back p,
+    .compare-box .box-back p {
+        font-size: 1rem;
+    }
+
+    .feature-box:hover {
+        transform: none;
+    }
+}
+
 /* Contact Section */
 .contact-section {
     background: var(--bg-main);
@@ -856,27 +898,21 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
     .section-container {
-        padding: 60px 20px;
+        padding: 80px 24px;
     }
 
-    .contributors-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .hero-title {
-        font-size: 2.5rem;
-    }
-    
-    .section-title {
-        font-size: 2rem;
+    .grid-container {
+        gap: 24px;
     }
 
     .contact-card {
         flex-direction: column;
         align-items: stretch;
+        gap: 24px;
         text-align: center;
+        padding: clamp(32px, 5vw, 48px);
     }
 
     .contact-copy {
@@ -886,5 +922,321 @@ body {
     .contact-actions {
         width: 100%;
         min-width: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .contact-btn {
+        width: auto;
+        flex: 1 1 230px;
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-container {
+        padding: 60px 20px;
+    }
+
+    .contributors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-container {
+        min-height: 64px;
+        padding: 8px 16px;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .logo {
+        min-width: 0;
+    }
+
+    .logo img {
+        position: static;
+        left: auto;
+        width: auto;
+        max-width: 150px;
+        height: 28px;
+        transform: none;
+        object-fit: contain;
+    }
+
+    .nav-actions {
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    .theme-btn,
+    .mobile-menu-toggle {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .theme-btn {
+        font-size: 1.35rem;
+    }
+
+    .mobile-menu-toggle {
+        border: 0;
+        background: transparent;
+        color: var(--text-main);
+        font-size: 1.6rem;
+        cursor: pointer;
+    }
+
+    .mobile-menu-toggle:hover {
+        color: var(--kontour-orange);
+    }
+
+    .theme-btn:focus-visible,
+    .mobile-menu-toggle:focus-visible,
+    .nav-links a:focus-visible {
+        outline: 2px solid var(--kontour-orange);
+        outline-offset: 2px;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        z-index: 1001;
+        display: none;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 0;
+        padding: 8px 16px 16px;
+        border-bottom: 1px solid var(--box-border);
+        background: var(--nav-bg);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        box-shadow: 0 16px 30px var(--shadow-color);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--box-border);
+        font-size: 1rem;
+    }
+
+    .nav-links a:last-child {
+        border-bottom: 0;
+    }
+
+    .floating-download-btn {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .hero-title {
+        font-size: clamp(2.2rem, 10vw, 2.5rem);
+    }
+
+    .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 88px 20px 48px;
+    }
+
+    .hero-subtitle {
+        max-width: 32ch;
+    }
+
+    .hero-cta {
+        width: 100%;
+    }
+
+    .hero-cta .btn-large {
+        max-width: 100%;
+        padding: 14px 28px;
+        font-size: 1rem;
+    }
+
+    .section-title {
+        margin-bottom: 2rem;
+        font-size: clamp(1.7rem, 6.2vw, 2rem);
+    }
+
+    .faq-question {
+        min-height: 56px;
+        padding: 16px;
+        font-size: 1rem;
+    }
+
+    .faq-answer.open {
+        max-height: 500px;
+        padding: 0 16px 16px;
+    }
+
+    .contact-card {
+        align-items: stretch;
+        padding: 28px 24px;
+    }
+
+    .contact-copy h2 {
+        font-size: clamp(1.75rem, 8vw, 2.35rem);
+    }
+
+    .contact-actions {
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .contact-btn {
+        width: 100%;
+        max-width: none;
+        min-height: 48px;
+        flex: initial;
+        padding: 12px 16px;
+    }
+
+    .coming-soon-card {
+        padding: 28px 24px;
+    }
+
+    .coming-soon-features {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .coming-soon-features li {
+        justify-content: center;
+    }
+
+    .footer {
+        padding: 40px 20px 28px;
+    }
+
+    .footer-brand {
+        flex: 1 1 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .footer-links {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+    }
+
+    .footer-links div {
+        min-width: 0;
+    }
+
+    .footer-links a {
+        overflow-wrap: anywhere;
+    }
+
+    .footer-bottom p {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 430px) {
+    .section-container {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .nav-container {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .logo img {
+        max-width: 128px;
+        height: 26px;
+    }
+
+    .nav-links {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .floating-download-btn {
+        right: 12px;
+        bottom: 12px;
+        padding: 6px;
+    }
+
+    .floating-download-btn .btn-glass {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+
+    .hero {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .contributor-card {
+        grid-template-columns: 44px minmax(0, 1fr);
+        column-gap: 12px;
+    }
+
+    .contributor-avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    .contributor-links {
+        gap: 6px 12px;
+    }
+
+    .contributor-links a {
+        font-size: 0.78rem;
+    }
+
+    .contact-card,
+    .coming-soon-card {
+        padding: 24px 20px;
+    }
+
+    .tutorial-open-btn {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .footer {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .footer-links {
+        column-gap: 14px;
+    }
+
+    .footer-links a {
+        font-size: 0.88rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .section-container {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .footer-links {
+        grid-template-columns: 1fr;
     }
 }

@@ -1,0 +1,125 @@
+{
+  "planHash": "886255315dbd94a0c5214378d38871349d6fb57bcd6e469082e455624b888491",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-02T20:06:08.6139464Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "landing-page-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E landing-page@0.0.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v8.2.1 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\n\u001B[2K\r\ntransforming...\u2713 24 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\ndist/index.html                                       1.08 kB \u2502 gzip:  0.58 kB\r\ndist/assets/logoblack-CKZhWwcy.png                    7.84 kB\r\ndist/assets/logowhite-DyQ9JXNs.png                    8.63 kB\r\ndist/assets/Logo_white-DAFFhZhN.png                  87.20 kB\r\ndist/assets/manav-mulchandani-DnYem6UK.png          424.31 kB\r\ndist/assets/ashish-gupta-Dne3tzFb.png               496.59 kB\r\ndist/assets/manavendra-pratap-singh-CiqyVYgG.png    655.76 kB\r\ndist/assets/ansh-chourasiya-BduU06Rs.png            925.30 kB\r\ndist/assets/logo-360-CvSPU2Vb.png                 1,993.49 kB\r\ndist/assets/index-DeCnUeHh.css                       16.65 kB \u2502 gzip:  3.90 kB\r\ndist/assets/index-BgbgfBcj.js                       204.97 kB \u2502 gzip: 63.62 kB\r\n\r\n\u001B[32m\u2713 built in 244ms\u001B[39m\r\n",
+        "durationMs": 1412
+      },
+      {
+        "name": "landing-page-lints",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E landing-page@0.0.0 lint\r\n\u003E oxlint\r\n\r\nsrc/App.jsx:103:11: warning react-hooks(exhaustive-deps): The ref\u0027s value \u0060.current\u0060 is accessed directly in the effect cleanup function. help: The ref value will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by react, copy it to a variable inside the effect and use that variable in the cleanup function.\r\nsrc/App.jsx:104:31: warning react-hooks(exhaustive-deps): The ref\u0027s value \u0060.current\u0060 is accessed directly in the effect cleanup function. help: The ref value will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by react, copy it to a variable inside the effect and use that variable in the cleanup function.\r\n",
+        "durationMs": 778
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E landing-page@0.0.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v5.1.2 C:/Users/prata/OneDrive/Desktop/Student-360-extension/Landing-page\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  3 passed (3)\r\n   Start at  01:36:07\r\n   Duration  575ms (transform 69%, import 22%, tests 7%, worker 2%)\r\n\r\n",
+        "durationMs": 1586,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 3,
+          "testsPassed": 3,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "home-page-responds",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\r\n    \u003Clink rel=\u0022icon\u0022 type=\u0022image/svg\u002Bxml\u0022 href=\u0022/vite.svg\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\r\n    \u003Ctitle\u003EStudent 360 | \u0027Kal Se\u0027 to \u0027Aaj Se\u0027\u003C/title\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022Student 360 - Because \u0027I\u0027ll start tomorrow\u0027 is getting old. Download our advanced productivity extension now.\u0022\u003E\r\n    \r\n    \u003C!-- Google Fonts: Montserrat --\u003E\r\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022\u003E\r\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin\u003E\r\n    \u003Clink href=\u0022https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800\u0026display=swap\u0022 rel=\u0022stylesheet\u0022\u003E\r\n    \r\n    \u003C!-- Boxicons for icons --\u003E\r\n    \u003Clink href=\u0027https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css\u0027 rel=\u0027stylesheet\u0027\u003E\r\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\r\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\r\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx\u0022\u003E\u003C/script\u003E\r\n  \u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v8.2.1\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m307\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5191\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 562
+      }
+    ],
+    "executions": [
+      {
+        "source": "landing-page-builds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\prata\\OneDrive\\Desktop\\Student-360-extension\\Landing-page",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "landing-page-lints",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "C:\\Users\\prata\\OneDrive\\Desktop\\Student-360-extension\\Landing-page",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\prata\\OneDrive\\Desktop\\Student-360-extension\\Landing-page",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "home-page-responds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "node_modules/vite/bin/vite.js",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5191",
+          "--strictPort"
+        ],
+        "cwd": "C:\\Users\\prata\\OneDrive\\Desktop\\Student-360-extension\\Landing-page",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
