@@ -4,12 +4,40 @@ import logoDarkHero from '../Things-to-be-added/logo-360.png';
 import logoLightHero from '../Things-to-be-added/Logo_white.png';
 import logoDarkNav from '../Things-to-be-added/logoblack.png';
 import logoLightNav from '../Things-to-be-added/logowhite.png';
+import manavendraPhoto from './assets/contributors/manavendra-pratap-singh.png';
+import anshPhoto from './assets/contributors/ansh-chourasiya.png';
+import manavPhoto from './assets/contributors/manav-mulchandani.png';
+import ashishPhoto from './assets/contributors/ashish-gupta.png';
 
 const contributors = [
-  'Manavendra Pratap Singh',
-  'Ansh Chourasiya',
-  'Manav Mulchandani',
-  'Ashish Gupta',
+  {
+    name: 'Manavendra Pratap Singh',
+    photo: manavendraPhoto,
+    contribution: 'Built the Student 360 web extension.',
+    linkedin: 'https://www.linkedin.com/in/manavendrapratapsingh2006/',
+    email: 'pratapsinghmanav2006@gmail.com',
+  },
+  {
+    name: 'Ansh Chourasiya',
+    photo: anshPhoto,
+    contribution: 'Built the machine-learning model and created its dataset.',
+    linkedin: 'https://www.linkedin.com/in/anshchourasiya/',
+    email: 'iamanshchourasiya@gmail.com',
+  },
+  {
+    name: 'Manav Mulchandani',
+    photo: manavPhoto,
+    contribution: 'Built the Student 360 website.',
+    linkedin: 'https://www.linkedin.com/in/manav-mulchandani-28b86b276/',
+    email: 'mulchandanimanav01@gmail.com',
+  },
+  {
+    name: 'Ashish Gupta',
+    photo: ashishPhoto,
+    contribution: 'Prepared the project documentation, including the research paper.',
+    linkedin: 'https://linkedin.com/in/ashish-gupta-468762341',
+    email: 'ashishguptaknw96@gmail.com',
+  },
 ];
 
 function App() {
@@ -298,12 +326,27 @@ function App() {
             A big thank-you to the people who helped make this project possible.
           </p>
           <ul className="contributors-grid">
-            {contributors.map((name) => (
-              <li className="contributor-card glass-effect fade-in-up" key={name} ref={addToRefs}>
-                <span className="contributor-avatar" aria-hidden="true">
-                  {name.split(' ').map((part) => part[0]).join('')}
-                </span>
-                <h3>{name}</h3>
+            {contributors.map((contributor) => (
+              <li className="contributor-card fade-in-up" key={contributor.name} ref={addToRefs}>
+                <img
+                  className="contributor-avatar"
+                  src={contributor.photo}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>{contributor.name}</h3>
+                <p className="contributor-description">{contributor.contribution}</p>
+                <div className="contributor-links">
+                  <a href={contributor.linkedin} target="_blank" rel="noopener noreferrer">
+                    <i className="bx bxl-linkedin-square" aria-hidden="true"></i>
+                    LinkedIn
+                  </a>
+                  <a href={`mailto:${contributor.email}`}>
+                    <i className="bx bx-envelope" aria-hidden="true"></i>
+                    {contributor.email}
+                  </a>
+                </div>
               </li>
             ))}
           </ul>
