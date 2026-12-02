@@ -5,6 +5,12 @@ import logoLightHero from '../Things-to-be-added/Logo_white.png';
 import logoDarkNav from '../Things-to-be-added/logoblack.png';
 import logoLightNav from '../Things-to-be-added/logowhite.png';
 
+const contributors = [
+  'Manavendra Pratap Singh',
+  'Ansh Chourasiya',
+  'Manav Mulchandani',
+  'Ashish Gupta',
+];
 
 function App() {
   const [theme, setTheme] = useState('dark');
@@ -125,6 +131,7 @@ function App() {
             <a href="#pdf-guide">PDF Guide</a>
             <a href="#comparison">Comparison</a>
             <a href="#faqs">FAQs</a>
+            <a href="#contributors">Contributors</a>
             <a href="#contact">Contact</a>
           </div>
 
@@ -283,6 +290,26 @@ function App() {
         </div>
       </section>
 
+      {/* Contributors Section */}
+      <section id="contributors" className="contributors-section">
+        <div className="section-container">
+          <h2 className="section-title">The People Behind Student 360</h2>
+          <p className="contributors-intro">
+            A big thank-you to the people who helped make this project possible.
+          </p>
+          <ul className="contributors-grid">
+            {contributors.map((name) => (
+              <li className="contributor-card glass-effect fade-in-up" key={name} ref={addToRefs}>
+                <span className="contributor-avatar" aria-hidden="true">
+                  {name.split(' ').map((part) => part[0]).join('')}
+                </span>
+                <h3>{name}</h3>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section id="contact" className="contact-section">
         <div className="section-container">
@@ -336,13 +363,7 @@ function App() {
                 <a href="#hero">Home</a>
                 <a href="/student-360-extension.zip" download>Download</a>
                 <a href="#faqs">FAQ</a>
-                <a
-                  href="https://www.linkedin.com/in/manavendrapratapsingh2006"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                </a>
+                <a href="#contributors">Contributors</a>
                 <a href="mailto:mps.dbrg@gmail.com">Email</a>
               </div>
               <div>
